@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7d9df">
+<title>La Ruta del Brillo · propuesta conceptual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-p="inicio">
+<canvas id="lienzo" aria-label="Escena del juego"></canvas>
+
+<main id="ui">
+  <section class="p" id="p-inicio">
+    <div class="tarjeta angosta">
+      <p class="marca">SIFRAH</p>
+      <h1>La Ruta <br>del Brillo</h1>
+      <p class="cuento">Una tarde la ciudad perdió su luz. Las piezas de una joya quedaron repartidas por sus calles, y cada una guarda una intención.</p>
+      <p class="cuento">Acompaña a <em>Lúa</em>, aprendiz de orfebre, a encenderla otra vez.</p>
+      <button class="b" data-ir="datos">Comenzar</button>
+    </div>
+  </section>
+
+  <section class="p" id="p-datos" hidden>
+    <div class="tarjeta">
+      <p class="paso">1 de 3</p><h2>¿De quién será esta joya?</h2>
+      <label class="campo">Tu nombre<input id="nombre" maxlength="14" autocomplete="off" placeholder="Solo tu nombre"></label>
+      <p class="rot" id="rsig">Tu signo</p>
+      <div class="signos" id="signos" role="radiogroup" aria-labelledby="rsig"></div>
+      <div class="fila"><button class="b sec" data-ir="inicio">Volver</button><button class="b" data-ir="lua">Seguir</button></div>
+    </div>
+  </section>
+
+  <section class="p lado" id="p-lua" hidden>
+    <div class="hueco" aria-hidden="true"></div>
+    <div class="tarjeta">
+      <p class="paso">2 de 3</p><h2>Así sale Lúa esta tarde</h2>
+      <p class="rot" id="ratu">Atuendo</p><div class="tres" id="atuendos" role="radiogroup" aria-labelledby="ratu"></div>
+      <p class="rot" id="rpei">Peinado</p><div class="tres" id="peinados" role="radiogroup" aria-labelledby="rpei"></div>
+      <div class="fila"><button class="b sec" data-ir="datos">Volver</button><button class="b" data-ir="ciudad">Seguir</button></div>
+    </div>
+  </section>
+
+  <section class="p" id="p-ciudad" hidden>
+    <div class="tarjeta">
+      <p class="paso">3 de 3</p><h2>¿Qué ciudad encendemos?</h2>
+      <div class="dos" id="ciudades"></div>
+      <p class="cuento chico">Tienes 90 segundos. Encuentra las cinco piezas siguiendo la flecha, une sus estrellas y llévalas al taller.</p>
+      <p class="cuento chico solo-pc">Muévete con WASD o flechas, corre con Shift y mira arrastrando.</p>
+      <p class="cuento chico solo-tactil">Muévete con el pulgar izquierdo, mira arrastrando a la derecha y mantén Correr.</p>
+      <div class="fila"><button class="b sec" data-ir="lua">Volver</button></div>
+    </div>
+  </section>
+
+  <section class="p" id="p-juego" hidden>
+    <div class="hud-a">
+      <div class="pill" id="tiempo" role="timer" aria-label="Tiempo">1:30</div>
+      <div class="pill piezas" id="hpiezas" aria-label="Piezas"></div>
+      <div class="pill" aria-label="Puntos"><span class="gema">✦</span> <b id="puntos">0</b></div>
+    </div>
+    <div class="brujula"><svg id="flecha" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 32 34 20 27 8 34Z"/></svg><div><b id="destino"></b><span id="dist"></span></div></div>
+    <div class="energia"><span>brillo</span><i><u id="ener"></u></i></div>
+    <button id="correr" class="redondo solo-tactil" aria-label="Correr">Correr</button>
+    <div id="palanca" class="solo-tactil" aria-hidden="true"><i></i></div>
+    <div id="aviso" role="status"></div>
+  </section>
+
+  <section class="p" id="p-puzzle" hidden>
+    <canvas id="estrellas" tabindex="0" aria-label="Une las estrellas en orden. También puedes usar Espacio."></canvas>
+    <div class="pz"><p class="paso" id="pzlugar"></p><h2 id="pznom"></h2><p class="cuento chico">Une las estrellas en orden</p></div>
+    <div class="pill pzt" id="pztiempo"></div>
+  </section>
+
+  <section class="p lado" id="p-fin" hidden>
+    <div class="hueco" id="joya" aria-hidden="true"></div>
+    <div class="tarjeta">
+      <p class="paso" id="fnivel0">Club Brillo</p><h2 id="fnivel"></h2><p class="cuento" id="ffrase"></p>
+      <div class="tres datos"><div><b id="fpts"></b><span>puntos</span></div><div><b id="fpz"></b><span>piezas</span></div><div><b id="ft"></b><span>de sobra</span></div></div>
+      <p class="rot" id="rben">Elige un beneficio de ejemplo</p>
+      <div class="tres" id="beneficios" role="radiogroup" aria-labelledby="rben"></div>
+      <p class="cuento chico" id="codigo" role="status"></p>
+      <div class="dos acc"><button class="b sec" id="bimg">Guardar imagen</button><button class="b sec" id="bwsp">WhatsApp</button><button class="b sec" id="bciu">Otra ciudad</button><button class="b" id="botra">Jugar de nuevo</button></div>
+    </div>
+  </section>
+</main>
+<div id="velo" aria-hidden="true"></div>
+<button id="mudo" class="mini" aria-label="Silenciar sonido" aria-pressed="false">♪</button>
+<button id="salir" class="mini" aria-label="Salir de la partida" hidden>✕</button>
+<p id="insignia">PROPUESTA CONCEPTUAL · DEMO NO OFICIAL · los datos no se guardan</p>
+<script src="js/three.min.js"></script><script src="js/config.js"></script><script src="js/mundo.js"></script><script src="js/lua.js"></script><script src="js/juego.js"></script>
+</body>
+</html>
