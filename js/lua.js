@@ -65,7 +65,6 @@
       loft(L.slice().reverse().map(q => ({ c: [s * q[0], q[1], q[2]], a: q[3], b: q[4], col: q[1] < .93 ? A.filo : VE, w: q[5] < 1 ? mix(B.pecho, H, q[5]) : q[5] < 2 ? mix(H, O, q[5] - 1) : mix(O, N, q[5] - 2) })), 14);
       loft([[.232, .765, .02, .006, .012], [.231, .785, .018, .013, .024], [.229, .815, .014, .017, .03], [.227, .85, .008, .018, .031], [.224, .88, .003, .016, .023], [.222, .91, 0, .017, .02], [.221, .935, 0, .017, .019]].map(q => ({ c: [s * q[0], q[1], q[2]], a: q[3], b: q[4], col: PIEL, w: [[N, 1]] })), 10);
       elip(s * .222, .838, .04, .009, .03, .01, PIEL, [[N, 1]], 0, 8, [-.35, 0, 0]);
-      toro(s * .224, .902, -.001, .032, .0045, ORO, [[N, 1]], [PI / 2, 0, 0], 1, 14);
     }
     /* piernas y zapatos */
     for (const s of [1, -1]) {
@@ -88,18 +87,16 @@
     const at = y => { let i = 0; while (i < K.length - 2 && K[i + 1][0] < y) i++; const t = Math.max(0, Math.min(1, (y - K[i][0]) / (K[i + 1][0] - K[i][0]))); return [1, 2, 3].map(j => K[i][j] + (K[i + 1][j] - K[i][j]) * t); };
     const cara = (y, t, k) => { const [rx, zf, zb] = at(y); return [Math.cos(t) * rx * k, (zf + zb) / 2 + Math.sin(t) * (zf - zb) / 2 * k]; };
     const zEn = (x, y) => { const [rx, zf, zb] = at(y); return (zf + zb) / 2 + (zf - zb) / 2 * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(x) / rx, 2 / .94)), .47); };
-    loft(K.map(q => ({ c: [0, q[0], (q[2] + q[3]) / 2], a: q[1], b: (q[2] - q[3]) / 2, e: .94, col: PIEL, w: q[0] < 1.48 ? mix(B.cuello, B.cabeza, .85) : hw })), 28);
+    loft(K.map(q => ({ c: [0, q[0], (q[2] + q[3]) / 2], a: q[1], b: (q[2] - q[3]) / 2, e: .94, col: t => { const a = Math.abs(Math.abs(t - PI / 2) - .72) / .42, b = Math.abs(q[0] - 1.532) / .026; return new T.Color(PIEL).lerp(new T.Color(0xf08d84), .55 * Math.max(0, 1 - a * a - b * b)).getHex(); }, w: q[0] < 1.48 ? mix(B.cuello, B.cabeza, .85) : hw })), 28);
     for (const s of [1, -1]) {
       const x = s * .032, y = 1.571, z = zEn(.032, y), ry = s * .34;
-      elip(x, y, z - .001, .0185, .0112, .006, 0xfffaf6, hw, 0, 14, [0, ry, 0]); elip(x - s * .001, y, z + .0025, .0098, .0104, .004, 0x6b4330, hw, 0, 12, [0, ry, 0]); elip(x - s * .001, y, z + .0048, .0054, .006, .0025, 0x22140f, hw, 0, 8); elip(x - s * .001 + .0028, y + .003, z + .0064, .0024, .0024, .001, 0xffffff, hw, 0, 6);
-      elip(x + s * .001, y + .0108, z - .0002, .0205, .003, .0075, 0x33211c, hw, 0, 12, [.1, ry, s * -.06]); elip(x + s * .018, y + .0125, z - .0035, .007, .0024, .004, 0x33211c, hw, 0, 8, [0, ry, s * .5]);
-      elip(x + s * .002, y + .0305, zEn(.034, y + .03) - .001, .0185, .0028, .004, 0x6b4636, hw, 0, 12, [0, ry, s * .08]); elip(s * .048, 1.533, zEn(.048, 1.533) - .0052, .019, .012, .0061, 0xecb095, hw, 0, 12, [0, s * .6, 0]);
-      elip(s * .079, 1.552, -.006, .009, .021, .014, PIEL, hw, 0, 10); toro(s * .087, 1.512, -.002, .0185, .0034, ORO, hw, [0, PI / 2, 0], 1, 18); elip(s * .087, 1.485, -.002, .006, .009, .006, 0xffe6b0, hw, M[1], 8);
+      elip(x, y, z - .001, .0192, .0132, .006, 0xfffaf6, hw, 0, 14, [0, ry, 0]); elip(x - s * .001, y, z + .0025, .0108, .0118, .004, 0x6b4330, hw, 0, 12, [0, ry, 0]); elip(x - s * .001, y, z + .0048, .0058, .0066, .0025, 0x22140f, hw, 0, 8); elip(x - s * .001 + .0028, y + .003, z + .0064, .0024, .0024, .001, 0xffffff, hw, 0, 6);
+      elip(x + s * .001, y + .0128, z - .0002, .0212, .0028, .0075, 0x33211c, hw, 0, 12, [.1, ry, s * -.06]); elip(x + s * .018, y + .0142, z - .0035, .0078, .0024, .004, 0x33211c, hw, 0, 8, [0, ry, s * .5]);
+      elip(x + s * .002, y + .0305, zEn(.034, y + .03) - .001, .0185, .0028, .004, 0x6b4636, hw, 0, 12, [0, ry, s * .08]);
+      elip(s * .079, 1.552, -.006, .009, .021, .014, PIEL, hw, 0, 10);
     }
     elip(0, 1.542, .0885, .0065, .018, .0075, PIEL, hw, 0, 12, [-.22, 0, 0]); elip(0, 1.53, .0935, .0088, .0062, .0078, PIEL, hw, 0, 12);
     elip(0, 1.5, .0885, .0115, .0036, .0055, 0xd2667a, hw, 0, 12); elip(0, 1.4945, .087, .0115, .0048, .0065, 0xdf7b8c, hw, 0, 12); for (const s of [1, -1]) elip(s * .0125, 1.501, .0872, .0085, .0028, .005, 0xd2667a, hw, 0, 10, [0, s * .3, s * .42]); mechon([[-.0205, 1.5055, .0845], [-.012, 1.4995, .0915], [0, 1.4978, .0945], [.012, 1.4995, .0915], [.0205, 1.5055, .0845]], () => .0012, () => .0012, 10, 5, () => hw, 0x9c4356);
-    /* collar */
-    toro(0, 1.398, .008, .072, .0042, ORO, [[B.pecho, 1]], [PI / 2 - .38, 0, 0], .93, 30); elip(0, 1.352, .0905, .009, .013, .005, 0xffd98a, [[B.pecho, 1]], M[1], 8); elip(0, 1.352, .0965, .0045, .006, .003, 0xff9fbe, [[B.pecho, 1]], M[1], 6);
     /* pelo: casquete con línea de nacimiento */
     {
       const seg = 72, n = 16, m = M[0], base = m.p.length / 3, cy = 1.585, zc = -.008, A1 = .0905, A2 = .13, A3 = .109;
@@ -130,15 +127,22 @@
     HUESOS.forEach((h, i) => { const p = h[1] < 0 ? [0, 0, 0] : HUESOS[h[1]].slice(2); hu[i].position.set(h[2] - p[0], h[3] - p[1], h[4] - p[2]); if (h[1] >= 0) hu[h[1]].add(hu[i]); });
     const raiz = new T.Group(), giro = new T.Group(); raiz.add(giro); giro.add(hu[0]); raiz.updateMatrixWorld(true); const sk = new T.Skeleton(hu);
     const m0 = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }), m1 = new T.MeshPhongMaterial({ vertexColors: true, shininess: 60, specular: 0xffe9b8, emissive: 0x6a4510, side: T.DoubleSide });
-    m0.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n float bo=pow(1.-abs(dot(normalize(vViewPosition),normal)),2.5); totalEmissiveRadiance+=diffuseColor.rgb*.07+vec3(1.,.72,.62)*bo*.16;'); };
+    m0.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n float bo=pow(1.-abs(dot(normalize(vViewPosition),normal)),2.5); totalEmissiveRadiance+=diffuseColor.rgb*.07+vec3(1.,.72,.62)*bo*.18+diffuseColor.rgb*pow(max(dot(normal,normalize(vec3(.25,.6,.75))),0.),18.)*.16;'); };
     const mallas = [new T.SkinnedMesh(geo(M[0]), m0), new T.SkinnedMesh(geo(M[1]), m1)];
-    mallas.forEach(x => { x.frustumCulled = false; giro.add(x); x.bind(sk, new T.Matrix4()); }); mallas[0].castShadow = true;
+    mallas.forEach(x => { x.frustumCulled = false; giro.add(x); x.bind(sk, new T.Matrix4()); });
     const H = {}; HUESOS.forEach((h, i) => { H[h[0]] = hu[i]; }); const base = HUESOS[0][3], E = { f: 0, v: 0, cele: 0, t: 0, lad: 0 };
+    const bind = n => { const h = HUESOS[B[n]]; return V3(h[2], h[3], h[4]); }, PEC = bind('pecho'), q1 = new T.Quaternion(), q2 = new T.Quaternion(), va = V3(), vb = V3(), vc = V3(), vd = V3();
+    const ARM = ['I', 'D'].map(k => { const S = bind('br' + k), O = bind('co' + k), N = bind('ma' + k); return { br: H['br' + k], co: H['co' + k], S: S.clone().sub(PEC), a: O.distanceTo(S), b: N.distanceTo(O), u: O.clone().sub(S).normalize(), f: N.clone().sub(O).normalize() }; });
+    // lleva la muñeca a un punto (en el espacio del pecho) con el codo hacia "polo"
+    const ik = (A, x, y, z, px, py, pz, k) => { if (k <= .001) return; va.set(x, y, z).sub(PEC).sub(A.S); let d = va.length(); const mx = (A.a + A.b) * .985; if (d > mx) { va.multiplyScalar(mx / d); d = mx; } vb.copy(va).divideScalar(d); const q = (A.a * A.a - A.b * A.b + d * d) / (2 * d), h = Math.sqrt(Math.max(0, A.a * A.a - q * q)); vc.set(px, py, pz); vc.addScaledVector(vb, -vc.dot(vb)).normalize(); vd.copy(vb).multiplyScalar(q).addScaledVector(vc, h); q1.setFromUnitVectors(A.u, vb.copy(vd).normalize()); va.sub(vd).normalize().applyQuaternion(q2.copy(q1).invert()); q2.setFromUnitVectors(A.f, va); A.br.quaternion.slerp(q1, k); A.co.quaternion.slerp(q2, k); };
+    const puestas = [];
     const L = {
-      raiz, tris: (M[0].i.length + M[1].i.length) / 3, recoger() { E.cele = 1.1; },
+      raiz, giro, H, tris: (M[0].i.length + M[1].i.length) / 3, recoger() { E.cele = 1.1; },
+      pose(k) { E.pose = k; E.pt = 0; }, get posando() { return E.pose; }, carro(v) { E.carro = v; }, aire(h, vy) { E.h = h; E.vy = vy; },
+      equipa(id, mat) { const o = G.Joyas.puesta(id); for (const n in o) { const x = new T.Mesh(o[n], mat), q = HUESOS[B[n]]; x.position.set(-q[2], -q[3], -q[4]); x.frustumCulled = false; H[n].add(x); puestas.push(x); } },
       anima(dt, vel, gv) {
         E.t += dt; E.v += (vel - E.v) * Math.min(1, dt * 9); E.lad += ((gv || 0) - E.lad) * Math.min(1, dt * 6);
-        const w = Math.min(1, E.v / 1.2), r = st(5, 7, E.v); E.f += dt * (w > .01 ? (E.v * (1.72 - .28 * r) + .6) : 0);
+        const w = Math.min(1, E.v / 1.2), r = st(6.4, 9, E.v); E.f += dt * (w > .01 ? (E.v * (1.45 - .32 * r) + .6) : 0);
         const s = Math.sin(E.f), c = Math.cos(E.f), q = Math.sin(E.t * 1.7); E.cele = Math.max(0, E.cele - dt); const ce = E.cele > 0 ? Math.sin((1.1 - E.cele) / 1.1 * PI) : 0;
         const amp = w * (.55 + .1 * r), pierna = (mu, ro, pi, S, Co) => { const fl = Math.max(0, Co); H[mu].rotation.x = -S * amp - .07 * w - .1 * r * w; H[ro].rotation.x = w * (.12 + (.75 + .55 * r) * fl * fl + .22 * r * Math.max(0, S)); H[pi].rotation.x = w * (.22 * S - .22 * fl + .1); };
         pierna('muI', 'roI', 'piI', s, c); pierna('muD', 'roD', 'piD', -s, -c);
@@ -146,10 +150,17 @@
         H.cadera.position.y = base - .036 * w + Math.abs(c) * (.028 + .012 * r) * w + q * .002; H.cadera.rotation.set(.03 * w + .12 * r * w, s * .07 * w, c * .035 * w); H.torso.rotation.set(.015 * w + .03 * r, -s * .06 * w, -c * .025 * w + q * .006 * (1 - w)); H.pecho.rotation.set(q * .012 * (1 - w) - ce * .12, -s * .07 * w, -E.lad * .03);
         H.cuello.rotation.x = -.06 * r * w - ce * .12; H.cabeza.rotation.set(-.02 * w - .05 * r * w + q * .012, (1 - w) * Math.sin(E.t * .6) * .16, (1 - w) * Math.sin(E.t * .47) * .03);
         const ab = w * (.4 + .22 * r); H.brI.rotation.set(s * ab - ce * 2, 0, .075 + .04 * r + ce * .25); H.brD.rotation.set(-s * ab - ce * .5, 0, -.075 - .04 * r - ce * .15);
-        H.coI.rotation.x = -.16 - w * (.14 + .9 * r) - Math.max(0, -s) * .22 * w - ce * .5; H.coD.rotation.x = -.16 - w * (.14 + .9 * r) - Math.max(0, s) * .22 * w - ce * .7; H.maI.rotation.x = H.maD.rotation.x = -.08;
+        H.coI.rotation.x = -.16 - w * (.14 + .9 * r) - Math.max(0, -s) * .22 * w - ce * .5; H.coD.rotation.x = -.16 - w * (.14 + .9 * r) - Math.max(0, s) * .22 * w - ce * .7; H.coI.rotation.y = H.coI.rotation.z = H.coD.rotation.y = H.coD.rotation.z = 0; H.maI.rotation.x = H.maD.rotation.x = -.08;
         const vu = w * (.1 + .24 * r), ba = Math.sin(E.f * 2 - .8) * .05 * w; H.pe1.rotation.set(vu * .55 + ba, 0, E.lad * .06); H.pe2.rotation.set(vu + ba + q * .015, 0, Math.sin(E.f - .6) * .05 * w + E.lad * .1); H.pe3.rotation.set(vu * .9 + Math.sin(E.f * 2 - 1.8) * .08 * w + q * .02, 0, Math.sin(E.f - 1.3) * .09 * w + E.lad * .1);
+        // salto: piernas recogidas, falda y cabello con vuelo
+        E.k = (E.k || 0) + ((E.h > .03 ? 1 : 0) - (E.k || 0)) * Math.min(1, dt * 14); if (E.k > .01) { const k = E.k, u = Math.max(-1, Math.min(1, (E.vy || 0) / 5)); H.muI.rotation.x += (-.75 - H.muI.rotation.x) * k * .8; H.roI.rotation.x += (1.15 - H.roI.rotation.x) * k * .8; H.muD.rotation.x += (.32 - H.muD.rotation.x) * k * .8; H.roD.rotation.x += (.55 - H.roD.rotation.x) * k * .8; H.piI.rotation.x = H.piD.rotation.x = .5 * k; H.faI.rotation.set(-.25 * k - u * .1, 0, (.28 - u * .2) * k); H.faD.rotation.set(.15 * k, 0, (-.28 + u * .2) * k); H.pe1.rotation.x -= u * .3 * k; H.pe2.rotation.x -= u * .5 * k; H.pe3.rotation.x -= u * .6 * k; ik(ARM[0], .46, 1.5, .02, 0, -1, -.4, k * .9); ik(ARM[1], -.46, 1.5, .02, 0, -1, -.4, k * .9); H.pecho.rotation.x -= .12 * k; }
+        // poses: se mezclan con el paso, no lo frenan
+        giro.rotation.y = 0; if (E.pose) { E.pt += dt; const D = .95, k = st(0, .13, E.pt) * st(D, D - .2, E.pt), os = Math.sin(E.pt * 9) * .012; if (E.pose === 'z') { ik(ARM[1], -.09, 1.315 + os, .165, -1, -.25, .25, k); ik(ARM[0], .2, 1.06, .04, 1, .1, -.5, k); H.cabeza.rotation.x -= .26 * k; H.cuello.rotation.x -= .16 * k; H.pecho.rotation.x -= .14 * k; H.pecho.rotation.y += .22 * k; H.cadera.rotation.z += .1 * k; }
+          else if (E.pose === 'x') { ik(ARM[0], .15, 1.585 + os, .0, 1, .1, .35, k); ik(ARM[1], -.15, 1.585 - os, .0, -1, .1, .35, k); H.cabeza.rotation.z += .24 * k * Math.sin(E.pt * 6.6); H.cabeza.rotation.y += .3 * k * Math.sin(E.pt * 6.6); H.pecho.rotation.x -= .18 * k; H.pe1.rotation.x += .3 * k; H.pe2.rotation.x += .35 * k; }
+          else { giro.rotation.y = st(.04, .8, E.pt) * 2 * PI; ik(ARM[0], .6, 1.5 + os, .12, .2, -1, -.2, k); ik(ARM[1], -.21, 1.06, .03, -1, .15, -.5, k); H.cabeza.rotation.y += .35 * k; H.faI.rotation.z += .32 * k; H.faD.rotation.z -= .32 * k; H.pecho.rotation.z -= .08 * k; } if (E.pt > D) E.pose = null; }
+        E.ca = (E.ca || 0) + ((E.carro ? 1 : 0) - (E.ca || 0)) * Math.min(1, dt * 10); if (E.ca > .01 && !E.pose) { ik(ARM[1], -.3 + Math.sin(E.t * 5) * .1, 1.83, .1, -1, -.3, -.2, E.ca); ik(ARM[0], .22, 1.16, .27, 1, -.6, 0, E.ca); H.pecho.rotation.y += Math.sin(E.t * 2.5) * .08 * E.ca; H.pe2.rotation.x += .28 * E.ca; H.pe3.rotation.x += .25 * E.ca; }
       },
-      fuera() { mallas.forEach(x => { x.geometry.dispose(); x.material.dispose(); }); raiz.removeFromParent(); }
+      fuera() { puestas.forEach(x => x.geometry.dispose()); mallas.forEach(x => { x.geometry.dispose(); x.material.dispose(); }); raiz.removeFromParent(); }
     };
     L.anima(0, 0, 0); return L;
   }

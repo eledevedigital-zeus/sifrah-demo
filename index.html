@@ -14,82 +14,56 @@
 <canvas id="lienzo" aria-label="Escena del juego"></canvas>
 
 <main id="ui">
-  <section class="p" id="p-inicio">
-    <div class="tarjeta angosta">
+  <section class="p lado" id="p-inicio">
+    <div class="tarjeta">
       <p class="marca">SIFRAH</p>
-      <h1>La Ruta <br>del Brillo</h1>
-      <p class="cuento">Una tarde la ciudad perdió su luz. Las piezas de una joya quedaron repartidas por sus calles, y cada una guarda una intención.</p>
-      <p class="cuento">Acompaña a <em>Lúa</em>, aprendiz de orfebre, a encenderla otra vez.</p>
-      <button class="b" data-ir="datos">Comenzar</button>
+      <h1>La Ruta del Brillo</h1>
+      <p class="cuento" id="lema"></p>
+      <form id="datos" novalidate autocomplete="off">
+        <div class="campos"><label class="campo"><span>Tu nombre</span><input id="nombre" maxlength="16" placeholder="Valeria"></label><label class="campo"><span>Tu correo</span><input id="correo" type="email" inputmode="email" maxlength="60" placeholder="tu@correo.com"></label><label class="campo"><span>Tu edad</span><input id="edad" inputmode="numeric" maxlength="3" placeholder="18"></label></div>
+        <div class="dos" id="ciudades" role="radiogroup" aria-label="Elige tu ciudad"></div>
+        <p id="error" role="alert"></p>
+        <button class="b grande" id="jugar" type="submit">¡A brillar!</button>
+      </form>
+      <p class="legal" id="consent"></p>
     </div>
-  </section>
-
-  <section class="p" id="p-datos" hidden>
-    <div class="tarjeta">
-      <p class="paso">1 de 3</p><h2>¿De quién será esta joya?</h2>
-      <label class="campo">Tu nombre<input id="nombre" maxlength="14" autocomplete="off" placeholder="Solo tu nombre"></label>
-      <p class="rot" id="rsig">Tu signo</p>
-      <div class="signos" id="signos" role="radiogroup" aria-labelledby="rsig"></div>
-      <div class="fila"><button class="b sec" data-ir="inicio">Volver</button><button class="b" data-ir="lua">Seguir</button></div>
-    </div>
-  </section>
-
-  <section class="p lado" id="p-lua" hidden>
-    <div class="hueco" aria-hidden="true"></div>
-    <div class="tarjeta">
-      <p class="paso">2 de 3</p><h2>Así sale Lúa esta tarde</h2>
-      <p class="rot" id="ratu">Atuendo</p><div class="tres" id="atuendos" role="radiogroup" aria-labelledby="ratu"></div>
-      <p class="rot" id="rpei">Peinado</p><div class="tres" id="peinados" role="radiogroup" aria-labelledby="rpei"></div>
-      <div class="fila"><button class="b sec" data-ir="datos">Volver</button><button class="b" data-ir="ciudad">Seguir</button></div>
-    </div>
-  </section>
-
-  <section class="p" id="p-ciudad" hidden>
-    <div class="tarjeta">
-      <p class="paso">3 de 3</p><h2>¿Qué ciudad encendemos?</h2>
-      <div class="dos" id="ciudades"></div>
-      <p class="cuento chico">Tienes 90 segundos. Encuentra las cinco piezas siguiendo la flecha, une sus estrellas y llévalas al taller.</p>
-      <p class="cuento chico solo-pc">Muévete con WASD o flechas, corre con Shift y mira arrastrando.</p>
-      <p class="cuento chico solo-tactil">Muévete con el pulgar izquierdo, mira arrastrando a la derecha y mantén Correr.</p>
-      <div class="fila"><button class="b sec" data-ir="lua">Volver</button></div>
-    </div>
+    <div class="hueco"><button id="look" class="b sec chica" type="button">Cambiar look</button></div>
   </section>
 
   <section class="p" id="p-juego" hidden>
-    <div class="hud-a">
-      <div class="pill" id="tiempo" role="timer" aria-label="Tiempo">1:30</div>
-      <div class="pill piezas" id="hpiezas" aria-label="Piezas"></div>
-      <div class="pill" aria-label="Puntos"><span class="gema">✦</span> <b id="puntos">0</b></div>
-    </div>
+    <div class="hud-a"><div class="pill" id="tiempo" role="timer" aria-label="Tiempo">1:30</div><div class="pill piezas" id="hpiezas" aria-label="Piezas del look"></div><div class="pill" aria-label="Puntos"><span class="gema">✦</span> <b id="puntos">0</b></div></div>
     <div class="brujula"><svg id="flecha" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 32 34 20 27 8 34Z"/></svg><div><b id="destino"></b><span id="dist"></span></div></div>
-    <div class="energia"><span>brillo</span><i><u id="ener"></u></i></div>
-    <button id="correr" class="redondo solo-tactil" aria-label="Correr">Correr</button>
+    <div id="combo" aria-hidden="true"></div>
+    <button id="anillo" type="button" hidden aria-label="Posar ahora"><i class="meta"></i><i class="aro"></i><span>¡Posa!<small class="solo-pc">tecla Z</small></span></button>
+    <div class="energia"><span id="enom">brillo</span><i><u id="ener"></u></i></div>
+    <div class="teclas solo-pc"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> o flechas mover</span><span><kbd>Shift</kbd> correr</span><span><kbd>Espacio</kbd> saltar</span><span><kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd> poses</span><span><kbd>E</kbd> subir / bajar</span><span><kbd>mouse</kbd> mirar</span></div>
     <div id="palanca" class="solo-tactil" aria-hidden="true"><i></i></div>
+    <div id="botones" class="solo-tactil"><button data-k="z">Collar</button><button data-k="x">Aretes</button><button data-k="c">Giro</button><button data-k=" " class="med" id="bsalto">Saltar</button><button data-k="shift" class="gra" id="correr">Correr</button></div>
+    <button id="bE" type="button" hidden></button>
     <div id="aviso" role="status"></div>
+    <div id="pista" aria-hidden="true"><div class="solo-pc2"><b>WASD</b> mueve · <b>Shift</b> corre · <b>Z X C</b> posa · <b>E</b> sube</div><div class="solo-tactil"><b>Izquierda</b> mueve · <b>Correr</b>, <b>Saltar</b> y poses a la derecha</div></div>
+    <div id="mision" hidden><p id="mtxt"></p><div id="miconos"></div></div>
   </section>
 
-  <section class="p" id="p-puzzle" hidden>
-    <canvas id="estrellas" tabindex="0" aria-label="Une las estrellas en orden. También puedes usar Espacio."></canvas>
-    <div class="pz"><p class="paso" id="pzlugar"></p><h2 id="pznom"></h2><p class="cuento chico">Une las estrellas en orden</p></div>
-    <div class="pill pzt" id="pztiempo"></div>
+  <section class="p" id="p-pausa" hidden>
+    <div class="tarjeta angosta"><h2 id="ptit">Pausa</h2><div id="controles"></div>
+      <div class="dos"><button class="b sec" id="salir">Salir</button><button class="b" id="seguir">Seguir</button></div></div>
   </section>
 
   <section class="p lado" id="p-fin" hidden>
-    <div class="hueco" id="joya" aria-hidden="true"></div>
     <div class="tarjeta">
-      <p class="paso" id="fnivel0">Club Brillo</p><h2 id="fnivel"></h2><p class="cuento" id="ffrase"></p>
-      <div class="tres datos"><div><b id="fpts"></b><span>puntos</span></div><div><b id="fpz"></b><span>piezas</span></div><div><b id="ft"></b><span>de sobra</span></div></div>
-      <p class="rot" id="rben">Elige un beneficio de ejemplo</p>
-      <div class="tres" id="beneficios" role="radiogroup" aria-labelledby="rben"></div>
-      <p class="cuento chico" id="codigo" role="status"></p>
-      <div class="dos acc"><button class="b sec" id="bimg">Guardar imagen</button><button class="b sec" id="bwsp">WhatsApp</button><button class="b sec" id="bciu">Otra ciudad</button><button class="b" id="botra">Jugar de nuevo</button></div>
+      <h2 id="ftit"></h2><p id="fpremio"></p><p class="cuento" id="ffrase"></p><p id="codigo"></p>
+      <div class="cuatro datos"><div><b id="ft"></b><span>tiempo</span></div><div><b id="fpz"></b><span>piezas</span></div><div><b id="fpts"></b><span>puntos</span></div><div><b id="fco"></b><span>mejor combo</span></div></div>
+      <div id="fico" aria-label="Tu look"></div>
+      <div class="dos acc"><button class="b" id="botra">Jugar de nuevo</button><button class="b sec" id="bciu">Otra ciudad</button><button class="b sec" id="bimg">Guardar imagen</button><button class="b sec" id="bwsp">WhatsApp</button></div>
+      <p class="legal" id="fprop"></p>
     </div>
+    <div class="hueco" aria-hidden="true"></div>
   </section>
 </main>
 <div id="velo" aria-hidden="true"></div>
-<button id="mudo" class="mini" aria-label="Silenciar sonido" aria-pressed="false">♪</button>
-<button id="salir" class="mini" aria-label="Salir de la partida" hidden>✕</button>
-<p id="insignia">PROPUESTA CONCEPTUAL · DEMO NO OFICIAL · los datos no se guardan</p>
-<script src="js/three.min.js"></script><script src="js/config.js"></script><script src="js/mundo.js"></script><script src="js/lua.js"></script><script src="js/juego.js"></script>
+<div id="minis"><button id="pausa" class="mini" aria-label="Pausa" hidden>❚❚</button><button id="ayuda" class="mini" aria-label="Ver controles" hidden>?</button><button id="mudo" class="mini" aria-label="Silenciar sonido" aria-pressed="false">♪</button></div>
+<div id="base"><p id="insignia">DEMO · los datos no se guardan y los beneficios no tienen validez</p><p id="pie">Derechos reservados a Luciano De Vita, construido para Patagonia</p></div>
+<script src="js/three.min.js"></script><script src="js/config.js"></script><script src="js/base.js"></script><script src="js/plantas.js"></script><script src="js/mundo.js"></script><script src="js/joyas.js"></script><script src="js/lua.js"></script><script src="js/sonido.js"></script><script src="js/juego.js"></script>
 </body>
 </html>
