@@ -277,7 +277,7 @@ vec3 globo(vec2 q,float aa){ float s=q.x<0.?-1.:1.; vec2 e=ojE(q); vec3 k=ojC(e.
     const L = {
       raiz, giro, H, est: es, uni, tris: M.i.length / 3, recoger() { E.cele = 1.1; L.sonrie(1.8); }, sonrie(s) { E.son = Math.max(E.son || 0, s === undefined ? 1.8 : s); }, mira(x, y) { E.mx = x; E.my = y; }, brillo: 0, abre(v) { E.abre = v; },
       pose(k, ang) { E.pose = k; E.pt = 0; E.ang = ang || 0; E.son = 1.6; L.brillo = 1; }, get posando() { return E.pose; }, get avance() { return E.pose ? E.pt : 9; }, carro(v) { E.carro = v; }, aire(h, vy) { E.h = h; E.vy = vy; },
-      equipa(id, mat) { const o = G.Joyas.puesta(id, es, A.tipo); for (const n in o) { const x = new T.Mesh(o[n], mat), q = HUESOS[B[n]]; x.position.set(-q[2], -q[3], -q[4]); x.frustumCulled = false; H[n].add(x); puestas.push(x); } if (/^bolso/.test(id)) E.bolso = 1; },
+      equipa(id, mat) { const o = G.Joyas.puesta(id, es, A.tipo, { g, wT, B }); for (const n in o) { if (n === 'piel') { const x = new T.SkinnedMesh(o[n], mat); x.frustumCulled = false; giro.add(x); x.bind(sk, new T.Matrix4()); puestas.push(x); continue; } const x = new T.Mesh(o[n], mat), q = HUESOS[B[n]]; x.position.set(-q[2], -q[3], -q[4]); x.frustumCulled = false; H[n].add(x); puestas.push(x); } if (/^bolso/.test(id)) E.bolso = 1; },
       anima(dt, vel, gv) {
         E.t += dt; E.v += (vel - E.v) * Math.min(1, dt * 9); E.lad += ((gv || 0) - E.lad) * Math.min(1, dt * 6); L.brillo = Math.max(0, L.brillo - dt * .9); E.son = Math.max(0, (E.son || 0) - dt);
         // cara: parpadeo, mirada, sonrisa
