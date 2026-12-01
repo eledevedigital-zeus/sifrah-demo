@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f7d9df">
+<meta name="theme-color" content="#e9d2c8">
 <title>La Ruta del Brillo · propuesta conceptual</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-p="inicio">
@@ -31,14 +31,14 @@
   </section>
 
   <section class="p" id="p-juego" hidden>
-    <div class="hud-a"><div class="pill" id="tiempo" role="timer" aria-label="Tiempo">1:30</div><div class="pill piezas" id="hpiezas" aria-label="Piezas del look"></div><div class="pill" aria-label="Puntos"><span class="gema">✦</span> <b id="puntos">0</b></div></div>
+    <div class="hud-a"><div class="pill" id="tiempo" role="timer" aria-label="Tiempo">1:30</div><div class="pill piezas" id="hpiezas" aria-label="Piezas del look"></div><div class="pill" aria-label="Puntos"><svg class="ic gema" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10l4 5-9 10L3 10z"/><path d="M3 10h18M9 10l3 10 3-10-3-5z"/></svg> <b id="puntos">0</b></div></div>
     <div class="brujula"><svg id="flecha" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 32 34 20 27 8 34Z"/></svg><div><b id="destino"></b><span id="dist"></span></div></div>
     <div id="combo" aria-hidden="true"></div>
     <button id="anillo" type="button" hidden aria-label="Posar ahora"><i class="meta"></i><i class="aro"></i><span>¡Posa!<small class="solo-pc">tecla Z</small></span></button>
     <div class="energia"><span id="enom">brillo</span><i><u id="ener"></u></i></div>
-    <div class="teclas solo-pc"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> o flechas mover</span><span><kbd>Shift</kbd> correr</span><span><kbd>Espacio</kbd> saltar</span><span><kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd> poses</span><span><kbd>E</kbd> subir / bajar</span><span><kbd>mouse</kbd> mirar</span></div>
+    <div class="teclas solo-pc"><span><kbd>WASD</kbd>mover</span><span><kbd>Shift</kbd>correr</span><span><kbd>Espacio</kbd>saltar</span><span><kbd>Z</kbd><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4c0 8 4 11 8 11s8-3 8-11"/><path d="M12 15.5l2.2 2.4L12 21l-2.2-3.1z"/></svg>collar</span><span><kbd>X</kbd><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="5" r="1.6"/><path d="M7.5 6.6v4.2M4.8 15.2a2.7 3.6 0 1 0 5.4 0c0-2-2.7-4.4-2.7-4.4s-2.7 2.4-2.7 4.4z"/><circle cx="16.5" cy="5" r="1.6"/><path d="M16.5 6.6v4.2M13.8 15.2a2.7 3.6 0 1 0 5.4 0c0-2-2.7-4.4-2.7-4.4s-2.7 2.4-2.7 4.4z"/></svg>aretes</span><span><kbd>C</kbd><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8.5A8 8 0 1 0 20 13"/><path d="M20 4v5h-5"/></svg>giro</span><span><kbd>E</kbd>subir / bajar</span></div>
     <div id="palanca" class="solo-tactil" aria-hidden="true"><i></i></div>
-    <div id="botones" class="solo-tactil"><button data-k="z">Collar</button><button data-k="x">Aretes</button><button data-k="c">Giro</button><button data-k=" " class="med" id="bsalto">Saltar</button><button data-k="shift" class="gra" id="correr">Correr</button></div>
+    <div id="botones" class="solo-tactil"><button data-k="z"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4c0 8 4 11 8 11s8-3 8-11"/><path d="M12 15.5l2.2 2.4L12 21l-2.2-3.1z"/></svg><span>Collar</span></button><button data-k="x"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="5" r="1.6"/><path d="M7.5 6.6v4.2M4.8 15.2a2.7 3.6 0 1 0 5.4 0c0-2-2.7-4.4-2.7-4.4s-2.7 2.4-2.7 4.4z"/><circle cx="16.5" cy="5" r="1.6"/><path d="M16.5 6.6v4.2M13.8 15.2a2.7 3.6 0 1 0 5.4 0c0-2-2.7-4.4-2.7-4.4s-2.7 2.4-2.7 4.4z"/></svg><span>Aretes</span></button><button data-k="c"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8.5A8 8 0 1 0 20 13"/><path d="M20 4v5h-5"/></svg><span>Giro</span></button><button data-k=" " class="med" id="bsalto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20c4.600 2 9.400 2 14 0"/><path d="M12 17V5M7.500 9.500 12 5l4.500 4.500"/></svg><span>Saltar</span></button><button data-k="shift" class="gra" id="correr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="14.500" cy="4.200" r="1.900"/><path d="M6.500 10.500l4-2.500 3.500 1.500 1.500 3 3 1"/><path d="M12 9l-1.500 5 3 2.500-.5 5M10.500 14l-1.500 3.500-4.500.5"/></svg><span>Correr</span></button></div>
     <button id="bE" type="button" hidden></button>
     <div id="aviso" role="status"></div>
     <div id="pista" aria-hidden="true"><div class="solo-pc2"><b>WASD</b> mueve · <b>Shift</b> corre · <b>Z X C</b> posa · <b>E</b> sube</div><div class="solo-tactil"><b>Izquierda</b> mueve · <b>Correr</b>, <b>Saltar</b> y poses a la derecha</div></div>
@@ -58,11 +58,11 @@
       <div class="dos acc"><button class="b" id="botra">Jugar de nuevo</button><button class="b sec" id="bciu">Otra ciudad</button><button class="b sec" id="bimg">Guardar imagen</button><button class="b sec" id="bwsp">WhatsApp</button></div>
       <p class="legal" id="fprop"></p>
     </div>
-    <div class="hueco" aria-hidden="true"></div>
+    <div class="hueco"><div class="cubierta"><p class="marca">SIFRAH</p><div class="pie-cub"><p id="cnom"></p><p id="clook"></p><p id="cprem"></p></div></div></div>
   </section>
 </main>
-<div id="velo" aria-hidden="true"></div>
-<div id="minis"><button id="pausa" class="mini" aria-label="Pausa" hidden>❚❚</button><button id="ayuda" class="mini" aria-label="Ver controles" hidden>?</button><button id="mudo" class="mini" aria-label="Silenciar sonido" aria-pressed="false">♪</button></div>
+<div id="cortina" aria-hidden="true"></div><div id="velo" aria-hidden="true"></div>
+<div id="minis"><button id="pausa" class="mini" aria-label="Pausa" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button><button id="ayuda" class="mini" aria-label="Ver controles" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9.200a3 3 0 1 1 4.200 2.700c-.9.500-1.200 1-1.200 2.100"/><path d="M12 17.500v.2"/></svg></button><button id="mudo" class="mini" aria-label="Silenciar sonido" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 17.500V6l8-1.500v11"/><ellipse cx="7.300" cy="17.500" rx="2.300" ry="1.800"/><ellipse cx="15.300" cy="15.500" rx="2.300" ry="1.800"/><path class="no" d="M4 4l16 16"/></svg></button></div>
 <div id="base"><p id="insignia">DEMO · los datos no se guardan y los beneficios no tienen validez</p><p id="pie">Derechos reservados a Luciano De Vita, construido para Patagonia</p></div>
 <script src="js/three.min.js"></script><script src="js/config.js"></script><script src="js/base.js"></script><script src="js/plantas.js"></script><script src="js/mundo.js"></script><script src="js/joyas.js"></script><script src="js/lua.js"></script><script src="js/sonido.js"></script><script src="js/juego.js"></script>
 </body>
