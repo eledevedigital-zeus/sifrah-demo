@@ -57,22 +57,29 @@
     o = o || {}; const m = new T.MeshLambertMaterial({ vertexColors: true, side: o.doble ? T.DoubleSide : T.FrontSide }); m.defines = {}; if (o.recorte) m.defines.RECORTE = 1; if (o.barato) m.defines.BARATO = 1; if (o.ave) m.defines.AVE = 1;
     m.onBeforeCompile = s => {
       Object.assign(s.uniforms, U);
-      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aG; attribute float aM; attribute vec2 aU; uniform float uT;\n#ifdef AVE\nattribute float aF;\n#endif\n varying float vG; varying vec3 vP; varying vec2 vTu; flat out float vMt;')
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aG; attribute float aM; attribute vec2 aU; uniform float uT;\n#ifdef AVE\nattribute vec4 aW; attribute vec4 aF; attribute float aL;\n#endif\n varying float vG; varying vec3 vP; varying vec2 vTu; flat out float vMt;')
+        .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
+        #ifdef AVE
+        if(aW.w>.5&&aW.w<1.5) objectNormal=normalize(mix(vec3(sign(position.x)*.9,.42,.12),objectNormal,aF.x));
+        #endif`)
         .replace('#include <begin_vertex>', `#include <begin_vertex>
+        #ifdef AVE
+        if(aW.w>.5&&aW.w<1.5){ float ax=abs(position.x)-.03, an=aF.y*(.8+.35*smoothstep(0.,.4,ax)); vec3 o=vec3(sign(position.x)*(.03+cos(an)*ax),position.y+sin(an)*ax,position.z); transformed=mix(aW.xyz,o,aF.x); }
+        else if(aW.w>1.5&&aW.w<2.5){ float p=aF.z*aW.x,c=cos(p),q=sin(p); vec2 d=transformed.yz-aW.yz; transformed.yz=aW.yz+vec2(d.x*c-d.y*q,d.x*q+d.y*c); p=aF.w*aW.x; c=cos(p); q=sin(p); d=vec2(transformed.x,transformed.z-aW.z); transformed.x=d.x*c+d.y*q; transformed.z=aW.z-d.x*q+d.y*c; }
+        else if(aW.w>2.5){ float p=mix(aL*aW.x,1.4,aF.x),c=cos(p),q=sin(p); vec2 d=transformed.yz-aW.yz; transformed.yz=aW.yz+vec2(d.x*c-d.y*q,d.x*q+d.y*c); }
+        #endif
         vec4 wP=vec4(transformed,1.); vTu=aU; vMt=aM;
         #ifdef USE_INSTANCING
         wP=instanceMatrix*wP;
         #endif
         wP=modelMatrix*wP; vP=wP.xyz; vG=max(aG,0.);
         if(aG<0.){ float k=-aG;
-        #ifdef AVE
-        float fq=floor(aF), am=aF-fq, ph=wP.x*2.3+wP.z*1.7, vu=step(.5,fq); transformed.x*=mix(.3,1.,vu); transformed.y+=vu*am*sin(uT*fq+ph)*abs(transformed.x)*.8-(1.-vu)*abs(transformed.x)*.6;
-        #else
+        #ifndef AVE
         float gu=.6+.4*sin(uT*.8+wP.x*.2+wP.z*.17); transformed.x+=gu*k*sin(uT*2.1+wP.x*.9+wP.y*1.3)*.16; transformed.z+=gu*k*cos(uT*1.7+wP.z*.8+wP.x)*.16; transformed.y+=gu*k*sin(uT*2.6+wP.x*1.1)*.03;
         #endif
         }`);
       s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-        uniform vec4 uZ[${G.CONFIG.piezas}]; uniform float uTodo; uniform float uG; uniform vec3 uJ; uniform sampler2DArray uTex; varying float vG; varying vec3 vP; varying vec2 vTu; flat in float vMt; vec4 tx; float lz; ${GLCIELO}`)
+        uniform vec4 uZ[${G.CONFIG.piezas}]; uniform float uTodo; uniform float uG; uniform float uT; uniform vec3 uJ; uniform sampler2DArray uTex; varying float vG; varying vec3 vP; varying vec2 vTu; flat in float vMt; vec4 tx; float lz; ${GLCIELO}`)
         .replace('#include <color_fragment>', `#include <color_fragment>
         tx=texture(uTex,vec3(vTu,vMt>15.5?0.:vMt));
         #ifdef RECORTE
@@ -90,11 +97,12 @@
         .replace('#include <normal_fragment_begin>', `#include <normal_fragment_begin>
         #ifndef BARATO
         if(vMt<15.5&&vMt!=11.&&vMt!=15.){ vec3 q0=dFdx(-vViewPosition),q1=dFdy(-vViewPosition); vec2 s0=dFdx(vTu),s1=dFdy(vTu); vec3 p1=cross(q1,normal),p0=cross(normal,q0); vec3 TT=p1*s0.x+p0*s1.x,BB=p1*s0.y+p0*s1.y; float de=max(dot(TT,TT),dot(BB,BB)); vec2 nx=(tx.gb*2.-1.); if(de>0.) normal=normalize(normal+(TT*nx.x+BB*nx.y)*inversesqrt(de)*.95); }
-        #endif`)
+        #endif
+        if(vMt>15.5&&vP.y<3.){ vec3 arr=inverseTransformDirection(normal,viewMatrix); if(arr.y>.9){ vec2 p=vP.xz; arr.xz+=.05*vec2(cos(p.x*5.+uT*1.7+sin(p.y*3.1+uT))+.6*cos(p.x*11.-p.y*7.+uT*2.6),cos(p.y*5.6-uT*1.4+sin(p.x*2.7-uT*.8))+.6*cos(p.y*12.+p.x*6.-uT*2.2)); normal=normalize((viewMatrix*vec4(arr,0.)).xyz); } }`)
         .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
         totalEmissiveRadiance+=vColor.rgb*vG*(.16+lz*.5)+vec3(1.,.78,.5)*on*.4;
         { vec3 V=normalize(vViewPosition); float fr=1.-max(dot(V,normal),0.); float gl=vMt>15.5?1.:(vMt==13.?tx.a:0.);
-          if(gl>0.){ vec3 nW=inverseTransformDirection(normal,viewMatrix); vec3 rr=reflect(normalize(vP-cameraPosition),nW); rr.y=abs(rr.y); vec3 sk=cieloC(rr,.5+.5*uG); float b=smoothstep(.02,.0,rr.y-.10-.06*sin(rr.x*17.)*step(.2,sin(rr.x*31.))); sk=mix(sk,vec3(.50,.40,.55),b*.55); float hz=step(.8,nW.y); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.50,.62,.66),hz); totalEmissiveRadiance+=sk*gl*mix(.16+.6*fr*fr,.05+.34*fr*fr*fr,hz)+vec3(1.,.85,.6)*pow(max(dot(rr,normalize(vec3(-.55,.2,-.82))),0.),40.)*gl*.6; }
+          if(gl>0.){ vec3 nW=inverseTransformDirection(normal,viewMatrix); vec3 rr=reflect(normalize(vP-cameraPosition),nW); rr.y=abs(rr.y); vec3 sk=cieloC(rr,.5+.5*uG); float b=smoothstep(.02,.0,rr.y-.10-.06*sin(rr.x*17.)*step(.2,sin(rr.x*31.))); sk=mix(sk,vec3(.50,.40,.55),b*.55); if(vMt==13.) sk*=1.05+.4*sin(rr.x*5.+sin(rr.y*9.+vP.y*.11)*1.6+vP.y*.16)*sin(rr.z*4.+vP.y*.09+1.); float hz=step(.8,nW.y); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.50,.62,.66),hz); totalEmissiveRadiance+=sk*gl*mix(.16+(vMt==13.?.16:0.)+.6*fr*fr,.11+.44*fr*fr*fr,hz)+vec3(1.,.85,.6)*pow(max(dot(rr,normalize(vec3(-.55,.2,-.82))),0.),40.)*gl*.6; }
           totalEmissiveRadiance+=diffuseColor.rgb*mix(vec3(1.,.90,.80)*.15,vec3(.80,.90,1.)*.2,uCiu)*fr*fr*fr; }`);
     };
     return m;
