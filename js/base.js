@@ -6,9 +6,13 @@
   // capas de textura
   const L = { liso: 0, asf: 1, ver: 2, pla: 3, pas: 4, sil: 5, ado: 6, tej: 7, mad: 8, adq: 9, est: 10, hoja: 11, roca: 12, cor: 13, tro: 14, flor: 15, vid: 16 };
   const ESC = [2, 3, 2.4, 2.6, 2.6, 2.4, 2.4, 1.6, 1.4, 2, 2.6, 1, 14, 3.6, 1.2, 1, 2];   // metros por repetición
-  const U = { uZ: { value: Array.from({ length: G.CONFIG.piezas }).map(() => new T.Vector4(0, 0, -20, 0)) }, uTodo: { value: 0 }, uG: { value: 0 }, uT: { value: 0 }, uJ: { value: new T.Vector3(0, -50, 0) }, uTex: { value: null } };
+  const U = { uZ: { value: Array.from({ length: G.CONFIG.piezas }).map(() => new T.Vector4(0, 0, -20, 0)) }, uTodo: { value: 0 }, uG: { value: 0 }, uT: { value: 0 }, uJ: { value: new T.Vector3(0, -50, 0) }, uTex: { value: null }, uCiu: { value: 0 } };
   const GLCIELO = `
-    vec3 cieloC(vec3 n,float g){ float h=max(n.y,0.); vec3 a=mix(vec3(.90,.77,.76),vec3(.56,.58,.76),smoothstep(0.,.5,h)); vec3 b=mix(vec3(1.,.80,.60),vec3(.95,.67,.66),smoothstep(0.,.17,h)); b=mix(b,vec3(.50,.53,.80),smoothstep(.12,.62,h)); return mix(a,b,.4+.6*g); }`;
+    uniform float uCiu;
+    vec3 cieloC(vec3 n,float g){ float h=max(n.y,0.); float q=pow(smoothstep(0.,.85,h),.7);
+      vec3 la=mix(vec3(.94,.90,.83),vec3(.64,.72,.84),smoothstep(0.,.6,h)); vec3 lb=mix(vec3(1.,.90,.74),vec3(.76,.80,.90),smoothstep(0.,.55,h)); vec3 Li=mix(la,lb,.3+.5*g);
+      vec3 aa=mix(vec3(.72,.85,.97),vec3(.09,.29,.75),q); vec3 ab=mix(vec3(.76,.88,.98),vec3(.12,.35,.82),q); vec3 Ar=mix(aa,ab,.4+.6*g);
+      return mix(Li,Ar,uCiu); }`;
 
   /* ---------- texturas: R = claroscuro, GB = relieve, A = brillo o recorte ---------- */
   function texturas(S, base) {
@@ -50,17 +54,23 @@
 
   /* ---------- material único ---------- */
   function material(o) {
-    o = o || {}; const m = new T.MeshLambertMaterial({ vertexColors: true, side: o.doble ? T.DoubleSide : T.FrontSide }); m.defines = {}; if (o.recorte) m.defines.RECORTE = 1; if (o.barato) m.defines.BARATO = 1;
+    o = o || {}; const m = new T.MeshLambertMaterial({ vertexColors: true, side: o.doble ? T.DoubleSide : T.FrontSide }); m.defines = {}; if (o.recorte) m.defines.RECORTE = 1; if (o.barato) m.defines.BARATO = 1; if (o.ave) m.defines.AVE = 1;
     m.onBeforeCompile = s => {
       Object.assign(s.uniforms, U);
-      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aG; attribute float aM; attribute vec2 aU; uniform float uT; varying float vG; varying vec3 vP; varying vec2 vTu; flat out float vMt;')
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aG; attribute float aM; attribute vec2 aU; uniform float uT;\n#ifdef AVE\nattribute float aF;\n#endif\n varying float vG; varying vec3 vP; varying vec2 vTu; flat out float vMt;')
         .replace('#include <begin_vertex>', `#include <begin_vertex>
         vec4 wP=vec4(transformed,1.); vTu=aU; vMt=aM;
         #ifdef USE_INSTANCING
         wP=instanceMatrix*wP;
         #endif
         wP=modelMatrix*wP; vP=wP.xyz; vG=max(aG,0.);
-        if(aG<0.){ float k=-aG; transformed.x+=k*sin(uT*2.1+wP.x*.9+wP.y*1.3)*.16; transformed.z+=k*cos(uT*1.7+wP.z*.8+wP.x)*.16; }`);
+        if(aG<0.){ float k=-aG;
+        #ifdef AVE
+        float fq=floor(aF), am=aF-fq, ph=wP.x*2.3+wP.z*1.7, vu=step(.5,fq); transformed.x*=mix(.3,1.,vu); transformed.y+=vu*am*sin(uT*fq+ph)*abs(transformed.x)*.8-(1.-vu)*abs(transformed.x)*.6;
+        #else
+        float gu=.6+.4*sin(uT*.8+wP.x*.2+wP.z*.17); transformed.x+=gu*k*sin(uT*2.1+wP.x*.9+wP.y*1.3)*.16; transformed.z+=gu*k*cos(uT*1.7+wP.z*.8+wP.x)*.16; transformed.y+=gu*k*sin(uT*2.6+wP.x*1.1)*.03;
+        #endif
+        }`);
       s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
         uniform vec4 uZ[${G.CONFIG.piezas}]; uniform float uTodo; uniform float uG; uniform vec3 uJ; uniform sampler2DArray uTex; varying float vG; varying vec3 vP; varying vec2 vTu; flat in float vMt; vec4 tx; float lz; ${GLCIELO}`)
         .replace('#include <color_fragment>', `#include <color_fragment>
@@ -72,8 +82,11 @@
         lz=0.; float on=0.;
         for(int i=0;i<${G.CONFIG.piezas};i++){ float d=distance(vP.xz,uZ[i].xy); lz=max(lz,smoothstep(0.,7.,uZ[i].z-d)); if(uZ[i].w>0.){ float e=(d-uZ[i].z+1.5)/1.5; on+=uZ[i].w*exp(-e*e);} }
         lz=max(lz,max(uTodo,smoothstep(48.,70.,length(vP.xz))*uG));
+        #ifdef AVE
+        lz=max(lz,.55);
+        #endif
         diffuseColor.rgb*=tx.r*2.12; { float ve=clamp((diffuseColor.g-max(diffuseColor.r,diffuseColor.b))*9.,0.,1.); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.66,.88,.50),ve*.85); float cl=smoothstep(.55,.95,min(diffuseColor.r,min(diffuseColor.g,diffuseColor.b))); diffuseColor.rgb*=mix(vec3(1.),vec3(.88,.86,.80),cl); }
-        { float gr=dot(diffuseColor.rgb,vec3(.3,.55,.15)); vec3 apag=mix(vec3(gr)*vec3(.96,.94,.97),diffuseColor.rgb*vec3(.96,.94,.95),.84); diffuseColor.rgb=mix(apag,diffuseColor.rgb*vec3(1.04,1.02,.98),lz); }`)
+        { float gr=dot(diffuseColor.rgb,vec3(.3,.55,.15)); vec3 nt=mix(vec3(1.,.98,.94),vec3(.98,.99,1.),uCiu); vec3 apag=mix(vec3(gr)*nt,diffuseColor.rgb*nt*.97,.84); diffuseColor.rgb=mix(apag,diffuseColor.rgb*vec3(1.04,1.02,.98),lz); }`)
         .replace('#include <normal_fragment_begin>', `#include <normal_fragment_begin>
         #ifndef BARATO
         if(vMt<15.5&&vMt!=11.&&vMt!=15.){ vec3 q0=dFdx(-vViewPosition),q1=dFdy(-vViewPosition); vec2 s0=dFdx(vTu),s1=dFdy(vTu); vec3 p1=cross(q1,normal),p0=cross(normal,q0); vec3 TT=p1*s0.x+p0*s1.x,BB=p1*s0.y+p0*s1.y; float de=max(dot(TT,TT),dot(BB,BB)); vec2 nx=(tx.gb*2.-1.); if(de>0.) normal=normalize(normal+(TT*nx.x+BB*nx.y)*inversesqrt(de)*.95); }
@@ -82,7 +95,7 @@
         totalEmissiveRadiance+=vColor.rgb*vG*(.16+lz*.5)+vec3(1.,.78,.5)*on*.4;
         { vec3 V=normalize(vViewPosition); float fr=1.-max(dot(V,normal),0.); float gl=vMt>15.5?1.:(vMt==13.?tx.a:0.);
           if(gl>0.){ vec3 nW=inverseTransformDirection(normal,viewMatrix); vec3 rr=reflect(normalize(vP-cameraPosition),nW); rr.y=abs(rr.y); vec3 sk=cieloC(rr,.5+.5*uG); float b=smoothstep(.02,.0,rr.y-.10-.06*sin(rr.x*17.)*step(.2,sin(rr.x*31.))); sk=mix(sk,vec3(.50,.40,.55),b*.55); float hz=step(.8,nW.y); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.50,.62,.66),hz); totalEmissiveRadiance+=sk*gl*mix(.16+.6*fr*fr,.05+.34*fr*fr*fr,hz)+vec3(1.,.85,.6)*pow(max(dot(rr,normalize(vec3(-.55,.2,-.82))),0.),40.)*gl*.6; }
-          totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.72,.60)*fr*fr*fr*.30; }`);
+          totalEmissiveRadiance+=diffuseColor.rgb*mix(vec3(1.,.90,.80)*.15,vec3(.80,.90,1.)*.2,uCiu)*fr*fr*fr; }`);
     };
     return m;
   }

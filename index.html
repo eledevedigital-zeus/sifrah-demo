@@ -22,16 +22,18 @@
       <form id="datos" novalidate autocomplete="off">
         <div class="campos"><label class="campo"><span>Tu nombre</span><input id="nombre" maxlength="16" placeholder="Valeria"></label><label class="campo"><span>Tu correo</span><input id="correo" type="email" inputmode="email" maxlength="60" placeholder="tu@correo.com"></label><label class="campo"><span>Tu edad</span><input id="edad" inputmode="numeric" maxlength="3" placeholder="18"></label></div>
         <div class="dos" id="ciudades" role="radiogroup" aria-label="Elige tu ciudad"></div>
+        <label class="acepto" id="lacepto"><input type="checkbox" id="acepto" aria-describedby="error"><i class="caja" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i><span id="aceptoTxt"></span></label>
         <p id="error" role="alert"></p>
-        <button class="b grande" id="jugar" type="submit">¡A brillar!</button>
+        <button class="b grande" id="jugar" type="submit"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M19 15v5M16.5 17.5h5"/></svg>¡A brillar!</button>
       </form>
       <p class="legal" id="consent"></p>
     </div>
-    <div class="hueco"><button id="look" class="b sec chica" type="button">Cambiar look</button></div>
+    <div class="hueco"><button id="look" class="b sec chica" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a2 2 0 1 1 2 2c-1.200.4-2 1-2 2v1"/><path d="M12 13 4.200 18.200c-.9.600-.5 2 .6 2h14.400c1.100 0 1.500-1.400.6-2z"/></svg>Cambiar look</button></div>
   </section>
 
   <section class="p" id="p-juego" hidden>
-    <div class="hud-a"><div class="pill" id="tiempo" role="timer" aria-label="Tiempo">1:30</div><div class="pill piezas" id="hpiezas" aria-label="Piezas del look"></div><div class="pill" aria-label="Puntos"><svg class="ic gema" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10l4 5-9 10L3 10z"/><path d="M3 10h18M9 10l3 10 3-10-3-5z"/></svg> <b id="puntos">0</b></div></div>
+    <div class="hud-a"><div class="pill" id="tiempo" role="timer" aria-label="Tiempo">1:30</div><div class="pill piezas" id="hpiezas" role="group" aria-label="Piezas del look"></div><div class="pill" aria-label="Puntos"><svg class="ic gema" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10l4 5-9 10L3 10z"/><path d="M3 10h18M9 10l3 10 3-10-3-5z"/></svg> <b id="puntos">0</b></div></div>
+    <div id="hnom" role="status" aria-live="polite"></div>
     <div class="brujula"><svg id="flecha" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 32 34 20 27 8 34Z"/></svg><div><b id="destino"></b><span id="dist"></span></div></div>
     <div id="combo" aria-hidden="true"></div>
     <button id="anillo" type="button" hidden aria-label="Posar ahora"><i class="meta"></i><i class="aro"></i><span>¡Posa!<small class="solo-pc">tecla Z</small></span></button>
@@ -42,28 +44,44 @@
     <button id="bE" type="button" hidden></button>
     <div id="aviso" role="status"></div>
     <div id="pista" aria-hidden="true"><div class="solo-pc2"><b>WASD</b> mueve · <b>Shift</b> corre · <b>Z X C</b> posa · <b>E</b> sube</div><div class="solo-tactil"><b>Izquierda</b> mueve · <b>Correr</b>, <b>Saltar</b> y poses a la derecha</div></div>
-    <div id="mision" hidden><p id="mtxt"></p><div id="miconos"></div></div>
+    <aside id="hallazgo" aria-live="polite"><img id="himg" alt=""><div><small id="hsm">¡Lo encontraste!</small><b id="hn"></b><span id="hm"></span></div></aside>
+    <div id="mision" class="cara" hidden><div class="mfondo"></div><p id="mtxt"></p><div id="miconos"></div></div>
   </section>
 
   <section class="p" id="p-pausa" hidden>
     <div class="tarjeta angosta"><h2 id="ptit">Pausa</h2><div id="controles"></div>
-      <div class="dos"><button class="b sec" id="salir">Salir</button><button class="b" id="seguir">Seguir</button></div></div>
+      <div class="dos"><button class="b sec" id="salir" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H5v14h5"/><path d="M14 8l4 4-4 4M18 12H9"/></svg>Salir</button><button class="b" id="seguir" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l10-6.500z"/></svg>Seguir</button></div></div>
+  </section>
+
+  <section class="p lado" id="p-intereses" hidden aria-labelledby="itit">
+    <div class="tarjeta">
+      <h2 id="itit"></h2>
+      <p class="cuento" id="isub">Elige al menos 2 y armamos tu resumen</p>
+      <div id="igrid" role="group" aria-labelledby="itit"></div>
+      <p id="icuenta" role="status" aria-live="polite"></p>
+      <button class="b grande" id="iver" type="button" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10l4 5-9 10L3 10z"/><path d="M3 10h18M9 10l3 10 3-10-3-5z"/></svg>Ver mi look</button>
+    </div>
+    <div class="hueco"></div>
   </section>
 
   <section class="p lado" id="p-fin" hidden>
-    <div class="tarjeta">
+    <div class="tarjeta" id="ftarj">
       <h2 id="ftit"></h2><p id="fpremio"></p><p class="cuento" id="ffrase"></p><p id="codigo"></p>
       <div class="cuatro datos"><div><b id="ft"></b><span>tiempo</span></div><div><b id="fpz"></b><span>piezas</span></div><div><b id="fpts"></b><span>puntos</span></div><div><b id="fco"></b><span>mejor combo</span></div></div>
-      <div id="fico" aria-label="Tu look"></div>
-      <div class="dos acc"><button class="b" id="botra">Jugar de nuevo</button><button class="b sec" id="bciu">Otra ciudad</button><button class="b sec" id="bimg">Guardar imagen</button><button class="b sec" id="bwsp">WhatsApp</button></div>
+      <h3 class="sub">Las piezas de tu look</h3>
+      <ul id="fgrid"></ul>
+      <p id="fmas" class="mas">Encuentra los looks del juego y muchos más en <a href="https://sifrah.com" target="_blank" rel="noopener" data-d="sitio">sifrah.com</a> o en <a href="https://sifrah.com/pages/nuestras-tiendas" target="_blank" rel="noopener" data-d="tiendas">nuestras tiendas físicas</a></p>
+      <div class="acc uno"><button class="b" id="botra" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8.500A8 8 0 1 0 20 13"/><path d="M20 4v5h-5"/></svg>Jugar de nuevo</button><button class="b sec" id="bciu" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.500-6 6.500-11a6.500 6.500 0 0 0-13 0c0 5 6.500 11 6.500 11z"/><circle cx="12" cy="10" r="2.200"/></svg>Otra ciudad</button></div>
+      <div class="acc tres"><button class="b sec" id="bcomp" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.500" r="2.600"/><circle cx="6" cy="12" r="2.600"/><circle cx="18" cy="18.500" r="2.600"/><path d="M8.300 10.700l7.400-4.300M8.300 13.300l7.400 4.300"/></svg>Compartir</button><button class="b sec" id="bwsp" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.200-4.200A8.200 8.200 0 1 1 8.300 19z"/><path d="M9 8.800c.2 2.700 2.600 5.200 6 6.200l1.300-1.400-2.100-1.100-.9.800c-.9-.4-1.800-1.300-2.200-2.200l.8-.9-1.100-2z"/></svg>WhatsApp</button><button class="b sec" id="bimg" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500"/><path d="M5 19.500h14"/></svg>Guardar imagen</button></div>
+      <p id="fmsg" role="status"></p>
       <p class="legal" id="fprop"></p>
     </div>
-    <div class="hueco"><div class="cubierta"><p class="marca">SIFRAH</p><div class="pie-cub"><p id="cnom"></p><p id="clook"></p><p id="cprem"></p></div></div></div>
+    <div class="hueco"><div class="cubierta"><p class="marca">SIFRAH</p><div class="pie-cub"><p id="cnom"></p><p id="clook"></p><p id="cprem"></p><p id="cdes">Desliza para ver tus piezas</p></div></div></div>
   </section>
 </main>
 <div id="cortina" aria-hidden="true"></div><div id="velo" aria-hidden="true"></div>
-<div id="minis"><button id="pausa" class="mini" aria-label="Pausa" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button><button id="ayuda" class="mini" aria-label="Ver controles" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9.200a3 3 0 1 1 4.200 2.700c-.9.500-1.200 1-1.200 2.100"/><path d="M12 17.500v.2"/></svg></button><button id="mudo" class="mini" aria-label="Silenciar sonido" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 17.500V6l8-1.500v11"/><ellipse cx="7.300" cy="17.500" rx="2.300" ry="1.800"/><ellipse cx="15.300" cy="15.500" rx="2.300" ry="1.800"/><path class="no" d="M4 4l16 16"/></svg></button></div>
+<div id="minis"><button id="pausa" class="mini" aria-label="Pausa" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button><button id="ayuda" class="mini" aria-label="Ver controles" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9.200a3 3 0 1 1 4.200 2.700c-.9.500-1.200 1-1.200 2.100"/><path d="M12 17.500v.2"/></svg></button><button id="mudo" class="mini" type="button" aria-label="Silenciar sonido" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/><path class="no" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button></div>
 <div id="base"><p id="insignia">DEMO · los datos no se guardan y los beneficios no tienen validez</p><p id="pie">Derechos reservados a Luciano De Vita, construido para Patagonia</p></div>
-<script src="js/three.min.js"></script><script src="js/config.js"></script><script src="js/base.js"></script><script src="js/plantas.js"></script><script src="js/mundo.js"></script><script src="js/joyas.js"></script><script src="js/lua.js"></script><script src="js/sonido.js"></script><script src="js/juego.js"></script>
+<script src="js/three.min.js"></script><script src="js/config.js"></script><script src="js/base.js"></script><script src="js/plantas.js"></script><script src="js/mundo.js"></script><script src="js/productos.js"></script><script src="js/joyas.js"></script><script src="js/lua.js"></script><script src="js/sonido.js"></script><script src="js/datos.js"></script><script src="js/juego.js"></script>
 </body>
 </html>
